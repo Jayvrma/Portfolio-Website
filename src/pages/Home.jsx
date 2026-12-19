@@ -27,6 +27,7 @@ function ProjectCard({ project, buttonClass, imageClass, labelClass }) {
 
   return (
     <Link
+      data-particle-obstacle
       to={`/projects/${project.slug}`}
       className={buttonClass}
       onMouseEnter={startDemo}
@@ -66,12 +67,12 @@ function ProjectCard({ project, buttonClass, imageClass, labelClass }) {
 function Home() {
   const buttonClass = "group relative block bg-sky-500 border-6 border-transparent hover:border-blue-500 hover:z-10 rounded-3xl w-full h-28 sm:h-36 md:h-[min(9rem,calc((100svh-15.5rem)/3))]"
   const imageClass = "w-full h-full object-cover object-center lg:object-left-top rounded-[1.125rem]"
-  const labelClass = "absolute -left-3 -right-3 top-[calc(100%+14px)] flex justify-center py-2 sm:py-3 text-sm sm:text-base bg-[#12264a] text-[var(--text-h)] font-medium rounded-xl border-2 border-[#3b5b94] opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 [clip-path:inset(0_0_100%_0)] group-hover:[clip-path:inset(0_0_0%_0)] transition-[clip-path,opacity,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:duration-500"
+  const labelClass = "absolute -left-3 -right-3 top-[calc(100%+14px)] flex justify-center py-2 sm:py-3 text-sm sm:text-base bg-white text-[var(--text-h)] font-medium rounded-xl border-2 border-black opacity-0 -translate-y-1.5 group-hover:opacity-100 group-hover:translate-y-0 [clip-path:inset(0_0_100%_0)] group-hover:[clip-path:inset(0_0_0%_0)] transition-[clip-path,opacity,translate] duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:duration-500"
 
   return (
     <>
     <div className="grow flex flex-col justify-center px-4 pt-6 pb-24">
-      <div data-wave-center className="grid grid-cols-3 gap-2">
+      <div className="grid grid-cols-3 gap-2">
         {projects.map((project) => (
           <ProjectCard
             key={project.slug}

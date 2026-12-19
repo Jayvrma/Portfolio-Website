@@ -2,7 +2,7 @@ import { Routes, Route, NavLink, useLocation } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Contact from './pages/Contact.jsx'
 import Project from './pages/Project.jsx'
-import WaveBackground from './WaveBackground.jsx'
+import ParticleBackground from './ParticleBackground.jsx'
 
 function App() {
   const { pathname } = useLocation()
@@ -10,7 +10,7 @@ function App() {
 
   return (
     <>
-      <WaveBackground />
+      <ParticleBackground />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />
@@ -19,7 +19,8 @@ function App() {
 
       {showNav && (
       <nav
-        className="relative left-1/2 w-screen -translate-x-1/2 h-28 bg-[#0f2347]"
+        data-particle-obstacle
+        className="relative left-1/2 w-screen -translate-x-1/2 h-28 bg-gray-200"
         style={{
           clipPath:
             'polygon(0 0, 30% 0, 42% 45%, 62% 45%, 74% 0, 100% 0, 100% 100%, 0 100%)',
