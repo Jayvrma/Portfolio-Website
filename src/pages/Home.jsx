@@ -1,8 +1,9 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 
 const projects = [
-  { slug: 'crochet-tools', name: 'Crochet tools', image: '/Portfolio-Website/crochetToolsImage.png' },
-  { slug: 'project2', name: 'Project2', image: '/Portfolio-Website/placeholder.svg' },
+  { slug: 'crochet-tools', name: 'Crochet tools', image: '/Portfolio-Website/crochetToolsImage.png', demo: '/Portfolio-Website/Demos/crochetToolDemo.mp4' },
+  { slug: 'spacebar-skipper', name: 'Spacebar Skipper', image: '/Portfolio-Website/spaceBarSkipperImage.png', demo: '/Portfolio-Website/Demos/SkippersSpaceBarDemo.mp4' },
   { slug: 'project3', name: 'Project3', image: '/Portfolio-Website/placeholder.svg' },
   { slug: 'project4', name: 'Project4', image: '/Portfolio-Website/placeholder.svg' },
   { slug: 'project5', name: 'Project5', image: '/Portfolio-Website/placeholder.svg' },
@@ -11,6 +12,56 @@ const projects = [
   { slug: 'project8', name: 'Project8', image: '/Portfolio-Website/placeholder.svg' },
   { slug: 'project9', name: 'Project9', image: '/Portfolio-Website/placeholder.svg' },
 ]
+
+function ProjectCard({ project, buttonClass, imageClass, labelClass }) {
+  const [isHovered, setIsHovered] = useState(false)
+  const [demoLoaded, setDemoLoaded] = useState(false)
+
+  const demoClass = `${imageClass} absolute inset-0 transition-opacity duration-200`
+
+  const startDemo = () => setIsHovered(true)
+  const stopDemo = () => {
+    setIsHovered(false)
+    setDemoLoaded(false)
+  }
+
+  return (
+    <Link
+      to={`/projects/${project.slug}`}
+      className={buttonClass}
+      onMouseEnter={startDemo}
+      onMouseLeave={stopDemo}
+      onFocus={startDemo}
+      onBlur={stopDemo}
+    >
+      <img src={project.image} alt={project.name} className={imageClass} />
+      {/* Demo GIF is only mounted while hovered, so it loads lazily and restarts on each hover */}
+      {project.demo && isHovered && (
+        /\.(mp4|webm)$/i.test(project.demo) ? (
+          <video
+            src={project.demo}
+            aria-hidden="true"
+            autoPlay
+            muted
+            loop
+            playsInline
+            onLoadedData={() => setDemoLoaded(true)}
+            className={`${demoClass} ${demoLoaded ? 'opacity-100' : 'opacity-0'}`}
+          />
+        ) : (
+          <img
+            src={project.demo}
+            alt=""
+            aria-hidden="true"
+            onLoad={() => setDemoLoaded(true)}
+            className={`${demoClass} ${demoLoaded ? 'opacity-100' : 'opacity-0'}`}
+          />
+        )
+      )}
+      <span className={labelClass}>{project.name}</span>
+    </Link>
+  )
+}
 
 function Home() {
   const buttonClass = "group relative block bg-sky-500 border-6 border-transparent hover:border-blue-500 hover:z-10 rounded-3xl w-full h-28 sm:h-36 md:h-[min(9rem,calc((100svh-15.5rem)/3))]"
@@ -22,10 +73,13 @@ function Home() {
     <div className="grow flex flex-col justify-center px-4 pt-6 pb-24">
       <div className="grid grid-cols-3 gap-2">
         {projects.map((project) => (
-          <Link key={project.slug} to={`/projects/${project.slug}`} className={buttonClass}>
-            <img src={project.image} alt={project.name} className={imageClass} />
-            <span className={labelClass}>{project.name}</span>
-          </Link>
+          <ProjectCard
+            key={project.slug}
+            project={project}
+            buttonClass={buttonClass}
+            imageClass={imageClass}
+            labelClass={labelClass}
+          />
         ))}
       </div>
     </div>
