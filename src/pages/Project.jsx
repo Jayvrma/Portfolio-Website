@@ -8,7 +8,7 @@ function Project() {
       <Link
         to="/"
         aria-label="Back to home"
-        className="absolute top-4 left-4 flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-h)] hover:bg-gray-200"
+        className="absolute top-4 left-4 flex h-10 w-10 items-center justify-center rounded-full text-[var(--text-h)] hover:bg-white/10"
       >
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
           <path d="M19 12H5M12 19l-7-7 7-7" />
