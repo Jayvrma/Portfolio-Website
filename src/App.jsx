@@ -3,6 +3,7 @@ import Home from './pages/Home.jsx'
 import Contact from './pages/Contact.jsx'
 import Project from './pages/Project.jsx'
 import ParticleBackground from './ParticleBackground.jsx'
+import WaveBackground from './WaveBackground.jsx'
 
 function App() {
   const { pathname } = useLocation()
@@ -10,7 +11,8 @@ function App() {
 
   return (
     <>
-      <ParticleBackground />
+      {/* Dots bounce around the project grid on the home page; every other page gets the waves */}
+      {pathname === '/' ? <ParticleBackground /> : <WaveBackground />}
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/contact" element={<Contact />} />

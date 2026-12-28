@@ -60,3 +60,25 @@ h1 {
 p {
   margin: 0;
 }
+
+/* Frosted blur that hugs a piece of text so the moving waves behind it don't distract.
+   The mask fades the edges, because a backdrop blur otherwise ends in a hard line. */
+.text-scrim {
+  --reach: 10px;
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
+
+.text-scrim::before {
+  content: '';
+  position: absolute;
+  inset: calc(var(--reach) * -1);
+  z-index: -1;
+  background: rgb(255 255 255 / 0.5);
+  backdrop-filter: blur(12px);
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--reach), #000 calc(100% - var(--reach)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--reach), #000 calc(100% - var(--reach)), transparent);
+  mask-composite: intersect;
+}
