@@ -100,19 +100,31 @@ function collideWithPolygon(d, pts) {
 }
 
 function collideWithObstacles(dots, obstacles) {
-  for (const { el, shape } of obstacles) {
-    const rect = el.getBoundingClientRect()
+  for (const obstacle of obstacles) {
+    const rect = obstacle.el.getBoundingClientRect()
     if (!rect.width || !rect.height) continue
-    const pts = shape(rect.width, rect.height).map((p) => ({ x: p.x + rect.left, y: p.y + rect.top }))
+    let pts = null
     for (const d of dots) {
       // Skip dots that are nowhere near this obstacle's box
       if (
         d.x + d.radius < rect.left || d.x - d.radius > rect.right ||
         d.y + d.radius < rect.top || d.y - d.radius > rect.bottom
       ) continue
+      pts ??= placeOutline(obstacle, rect)
       collideWithPolygon(d, pts)
     }
   }
+}
+
+// The obstacle's outline in screen coordinates, rebuilt only when it has moved or changed size
+function placeOutline(obstacle, rect) {
+  const { last } = obstacle
+  if (last && last.left === rect.left && last.top === rect.top && last.width === rect.width && last.height === rect.height) {
+    return obstacle.pts
+  }
+  obstacle.last = rect
+  obstacle.pts = obstacle.shape(rect.width, rect.height).map((p) => ({ x: p.x + rect.left, y: p.y + rect.top }))
+  return obstacle.pts
 }
 
 function makeDot(width, height) {
@@ -126,7 +138,7 @@ function makeDot(width, height) {
     vy: Math.sin(angle) * speed,
     radius,
     mass: radius * radius,
-    alpha: 0.15 + Math.random() * 0.3,
+    color: `rgba(107, 114, 128, ${0.15 + Math.random() * 0.3})`,
   }
 }
 
@@ -248,7 +260,7 @@ function ParticleBackground() {
 
       ctx.clearRect(0, 0, width, height)
       for (const d of dots) {
-        ctx.fillStyle = `rgba(107, 114, 128, ${d.alpha})`
+        ctx.fillStyle = d.color
         ctx.beginPath()
         ctx.arc(d.x, d.y, d.radius, 0, Math.PI * 2)
         ctx.fill()
